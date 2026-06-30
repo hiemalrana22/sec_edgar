@@ -1,0 +1,10 @@
+# Streamlit theme + server settings for the dashboard (app.py).
+[theme]
+primaryColor = "#2a9d8f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f5f7"
+textColor = "#1f3a5f"
+font = "sans serif"
+
+[server]
+headless = true

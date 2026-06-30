@@ -1,0 +1,48 @@
+# FULL pipeline dependencies (data collection, FinBERT, modeling, backtest, report).
+# Installs the slim app deps too via the -r line below.
+#
+#   pip install -r requirements-pipeline.txt
+# or, preferred:
+#   conda env create -f environment.yml && conda activate earnings_alpha
+#
+# macOS note: if xgboost fails to load libxgboost.dylib, install OpenMP:
+#   conda install -c conda-forge llvm-openmp
+
+-r requirements.txt
+
+# --- Data collection / scraping ---
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+
+# --- NLP ---
+transformers>=4.40,<5
+torch>=2.2
+nltk>=3.8
+textstat>=0.7
+
+# --- Data / numerics (extras beyond the slim base) ---
+scikit-learn>=1.4
+statsmodels>=0.14
+
+# --- Financial data ---
+yfinance>=0.2.40
+
+# --- Modeling ---
+xgboost>=2.0
+shap>=0.45
+
+# --- Viz / reporting ---
+matplotlib>=3.8
+seaborn>=0.13
+tabulate>=0.9
+
+# --- Notebooks / report build ---
+jupyter>=1.0
+nbformat>=5.9
+nbconvert>=7.0
+ipykernel>=6.29
+
+# --- Utilities / tests ---
+tqdm>=4.66
+pytest>=8.0

@@ -1,0 +1,16 @@
+# Conda environment for the Earnings Call NLP Alpha Signal project.
+#
+# Create with:
+#   conda env create -f environment.yml
+#   conda activate earnings_alpha
+#
+# Python deps are installed via pip (requirements.txt) so the torch/transformers
+# solve stays fast and matches what CI / a fresh machine would resolve.
+name: earnings_alpha
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip>=24.0
+  - pip:
+      - -r requirements-pipeline.txt

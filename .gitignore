@@ -1,0 +1,25 @@
+# Raw scraped data & caches — large and regenerable; NOT committed.
+data/raw/
+data/cache/
+
+# NOTE: data/processed/*.parquet and reports/ (figures + PDF) ARE committed on
+# purpose so the deployed Streamlit dashboard renders without re-running the
+# pipeline. They are small and can be regenerated with `python run_pipeline.py`.
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

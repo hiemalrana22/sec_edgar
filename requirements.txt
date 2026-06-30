@@ -1,0 +1,12 @@
+# SLIM requirements — what the Streamlit dashboard (app.py) needs at runtime.
+# Streamlit Community Cloud installs THIS file, so it is kept deliberately light
+# (no torch / transformers / xgboost / yfinance — those are only used to BUILD the
+# data, not to display it). For the full pipeline use requirements-pipeline.txt
+# or `conda env create -f environment.yml`.
+
+streamlit>=1.30
+pandas>=2.1
+numpy>=1.26,<2.3
+scipy>=1.11
+pyarrow>=14.0
+plotly>=5.20
