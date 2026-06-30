@@ -65,8 +65,28 @@ def collect_for_ticker(ticker: str, *, limit: int | None = None) -> list[dict]:
     return rows
 
 
+def _preflight() -> None:
+    """Fail fast with an actionable message if SEC rejects our User-Agent (403).
+
+    SEC returns 403 for a missing/no-reply contact email. Without this probe a
+    bad User-Agent silently turns into one 'Collection failed' per ticker.
+    """
+    try:
+        ec.load_ticker_cik_map()
+    except Exception as exc:
+        if "403" in str(exc):
+            raise RuntimeError(
+                "SEC returned 403 Forbidden. Set a real contact email via\n"
+                '  export SEC_USER_AGENT="your-app you@realdomain.com"\n'
+                "(no-reply addresses such as *.noreply.github.com are rejected). "
+                f"Current User-Agent: {config.SEC_USER_AGENT!r}"
+            ) from exc
+        raise
+
+
 def collect_universe(tickers: list[str], *, limit: int | None = None) -> pd.DataFrame:
     """Collect across many tickers; returns a coverage DataFrame for the EDA notebook."""
+    _preflight()
     all_rows: list[dict] = []
     for t in tickers:
         try:

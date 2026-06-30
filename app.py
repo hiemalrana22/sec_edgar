@@ -125,7 +125,7 @@ k[2].metric(f"Mean CAR(+1,+{horizon})", _fmt(pooled["mean_car"], pct=True),
 k[3].metric("L/S tone Sharpe", _fmt(ls_res["sharpe"]),
             help="Annualized, net of 15bps one-way costs")
 k[4].metric("OOS IC (model)", _fmt(m["reg_metrics"]["ic"]) if m else "—",
-            help="Out-of-sample Spearman IC on the full smoke universe")
+            help="Out-of-sample Spearman IC (full universe, time-aware test split)")
 k[5].metric("Q&A coverage", _fmt(qa_rate, pct=True, dp=0),
             help="Share of exhibits with a parsed analyst Q&A section")
 
@@ -146,8 +146,8 @@ with tabs[0]:
         "features → market-model event study (CAR) → XGBoost signal (time-aware split, "
         "Information Coefficient) → cost-aware long/short backtest vs baselines.\n"
         "- **Honesty:** numbers below are computed live from the artifacts; nothing is "
-        "hard-coded. On the 10-ticker smoke universe results are intentionally modest "
-        "and reported as such.")
+        "hard-coded. Results are reported honestly for the loaded universe — "
+        "magnitudes scale with sample size and are presented without inflation.")
     c1, c2 = st.columns(2)
     with c1:
         by_sector = fds["sector"].value_counts().reset_index()
@@ -258,7 +258,7 @@ with tabs[4]:
         cc[3].metric("ROC-AUC", _fmt(cm.get("roc_auc")))
         cc[4].metric("Train→Test", f"{m['n_train']}→{m['n_test']}")
         st.caption(f"Time-aware split: train ≤ {m['train_end']}, test ≥ {m['test_start']}. "
-                   "Metrics reflect the full smoke universe (not the sidebar filter).")
+                   "Metrics reflect the full modeling universe (not the sidebar filter).")
     imp = art["importance"]
     if imp is not None and not imp.empty:
         top = imp["importance"].sort_values(ascending=True).tail(15).reset_index()

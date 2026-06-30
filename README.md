@@ -43,8 +43,16 @@ python run_pipeline.py --smoke --phases 2 3 4 5 6   # skip re-collection
 python run_pipeline.py --tickers AAPL MSFT NVDA      # custom universe
 ```
 
-The SEC requires a descriptive `User-Agent` with a real email. It defaults to the
-project owner; override with `export SEC_USER_AGENT="Your Name you@email.com"`.
+The SEC requires a descriptive `User-Agent` with a **real, reachable** contact
+email and now returns `403 Forbidden` for no-reply addresses. Set one before
+collecting (Phase 1):
+
+```bash
+export SEC_USER_AGENT="earnings-call-alpha-nlp you@realdomain.com"
+```
+
+Phase 1 runs a preflight check and fails fast with this hint if the address is
+rejected.
 
 Outputs land in `reports/`:
 - `earnings_call_alpha_signal_report.pdf` — the quant research note (link this from a resume/portfolio).

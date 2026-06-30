@@ -38,11 +38,13 @@ BACKTEST_RESULTS_PARQUET = PROCESSED_DIR / "backtest_results.parquet"
 # --------------------------------------------------------------------------- #
 # SEC EDGAR access
 # --------------------------------------------------------------------------- #
-# SEC *requires* a descriptive User-Agent with a contact. Override via the
-# SEC_USER_AGENT env var with your own email before running the scraper.
+# SEC *requires* a descriptive User-Agent with a real, reachable contact email.
+# Set SEC_USER_AGENT to "<app> you@realdomain.com" before running the scraper.
+# NOTE: SEC now returns 403 for no-reply addresses (e.g. *.noreply.github.com),
+# so the placeholder default below will be rejected — override it.
 SEC_USER_AGENT = os.environ.get(
     "SEC_USER_AGENT",
-    "earnings-call-alpha-nlp hiemalrana22@users.noreply.github.com",
+    "earnings-call-alpha-nlp set-SEC_USER_AGENT@example.com",
 )
 # SEC fair-access limit is 10 req/sec; we stay conservatively under it.
 SEC_MAX_REQ_PER_SEC = 8.0

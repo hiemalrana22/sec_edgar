@@ -23,3 +23,7 @@ dist/
 .DS_Store
 .vscode/
 .idea/
+
+# Local pipeline run logs & helper scripts (transient)
+full_run*.log
+run_rest.sh
