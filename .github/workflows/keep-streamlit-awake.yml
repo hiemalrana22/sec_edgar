@@ -2,21 +2,33 @@ name: Keep Streamlit app awake
 
 on:
   schedule:
-    # Streamlit Community Cloud hibernates apps after 12 hours without traffic.
-    # Run off the top of the hour to reduce the chance of GitHub queue delays.
-    - cron: "17 */2 * * *"
+    # Streamlit Community Cloud hibernates after ~12h without real browser traffic.
+    # Playwright (not curl) is required — HTTP 200 from the sleep shell is a false positive.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  ping-app:
+  wake-app:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     steps:
-      - name: Request Streamlit app
-        run: >-
-          curl --fail --silent --show-error
-          --max-time 120 --retry 2 --retry-delay 10
-          --output /dev/null
-          https://secedgar-kupayvw79fvgsil5ui3gkf.streamlit.app/
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Wake Streamlit app
+        run: >
+          python scripts/keep_streamlit_awake.py
+          --url https://secedgar-kupayvw79fvgsil5ui3gkf.streamlit.app/
