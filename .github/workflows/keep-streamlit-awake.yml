@@ -2,9 +2,10 @@ name: Keep Streamlit app awake
 
 on:
   schedule:
-    # Streamlit Community Cloud hibernates after ~12h without real browser traffic.
-    # Playwright (not curl) is required — HTTP 200 from the sleep shell is a false positive.
-    - cron: "17 */6 * * *"
+    # Free tier sleeps after ~12h without a real browser/WebSocket session.
+    # Run every 2h so GitHub queue delays still stay well inside that window.
+    # Playwright (not curl/UptimeRobot) is required — HTTP 200 from the sleep shell is a false positive.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions: {}
